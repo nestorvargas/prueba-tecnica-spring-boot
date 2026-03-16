@@ -47,10 +47,12 @@ class PolizaServiceTest {
         when(polizaRepository.findById(1L)).thenReturn(Optional.of(poliza));
         when(polizaRepository.save(any())).thenAnswer(inv -> inv.getArgument(0));
 
+        BigDecimal canonOriginal = poliza.getCanonMensual();
+
         Poliza renovada = polizaService.renovar(1L);
 
         assertThat(renovada.getEstado()).isEqualTo(EstadoPoliza.RENOVADA);
-        assertThat(renovada.getCanonMensual()).isGreaterThan(poliza.getCanonMensual());
+        assertThat(renovada.getCanonMensual()).isGreaterThan(canonOriginal);
     }
 
     @Test
