@@ -15,6 +15,18 @@ API REST de gestión de pólizas de arrendamiento de inmuebles, desarrollada con
 - JDK 17+
 - Maven 3.8+
 
+## ¿Qué es Maven (`mvn`)?
+
+Apache Maven es la herramienta de construcción del proyecto. Se encarga de:
+
+- Descargar las dependencias declaradas en `pom.xml` (Spring Boot, Lombok, H2, etc.) desde Maven Central
+- Compilar el código fuente Java
+- Ejecutar los tests
+- Empaquetar la aplicación en un `.jar` ejecutable
+- Lanzar la app con `mvn spring-boot:run`
+
+Es el equivalente en Java de `npm` en Node.js o `pip` en Python. El archivo `pom.xml` cumple el mismo rol que un `package.json`.
+
 ## Instalación de dependencias
 
 ### Java 17
