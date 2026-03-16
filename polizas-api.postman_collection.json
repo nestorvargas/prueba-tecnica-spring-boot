@@ -1,0 +1,301 @@
+{
+  "info": {
+    "name": "Polizas API",
+    "description": "Colección de endpoints para la API de pólizas de seguros",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "apiKey",
+      "value": "123456",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Polizas",
+      "item": [
+        {
+          "name": "Listar todas las pólizas",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/polizas",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "polizas"]
+            }
+          }
+        },
+        {
+          "name": "Listar pólizas por tipo (INDIVIDUAL)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/polizas?tipo=INDIVIDUAL",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "polizas"],
+              "query": [
+                {
+                  "key": "tipo",
+                  "value": "INDIVIDUAL"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Listar pólizas por tipo (COLECTIVA)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/polizas?tipo=COLECTIVA",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "polizas"],
+              "query": [
+                {
+                  "key": "tipo",
+                  "value": "COLECTIVA"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Listar pólizas por estado (ACTIVA)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/polizas?estado=ACTIVA",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "polizas"],
+              "query": [
+                {
+                  "key": "estado",
+                  "value": "ACTIVA"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Listar pólizas filtradas (INDIVIDUAL + ACTIVA)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/polizas?tipo=INDIVIDUAL&estado=ACTIVA",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "polizas"],
+              "query": [
+                {
+                  "key": "tipo",
+                  "value": "INDIVIDUAL"
+                },
+                {
+                  "key": "estado",
+                  "value": "ACTIVA"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Ver riesgos de una póliza",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/polizas/3/riesgos",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "polizas", "3", "riesgos"]
+            }
+          }
+        },
+        {
+          "name": "Renovar póliza",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/polizas/1/renovar",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "polizas", "1", "renovar"]
+            }
+          }
+        },
+        {
+          "name": "Cancelar póliza",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/polizas/1/cancelar",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "polizas", "1", "cancelar"]
+            }
+          }
+        },
+        {
+          "name": "Agregar riesgo a póliza COLECTIVA",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{apiKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"descripcion\": \"Incendio en instalaciones\",\n  \"valorAsegurado\": 5000000\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/polizas/3/riesgos",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "polizas", "3", "riesgos"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Riesgos",
+      "item": [
+        {
+          "name": "Cancelar riesgo",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/riesgos/1/cancelar",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "riesgos", "1", "cancelar"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "CORE Mock",
+      "item": [
+        {
+          "name": "Enviar evento al CORE",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{apiKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"evento\": \"POLIZA_RENOVADA\",\n  \"polizaId\": 1\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/core-mock/evento",
+              "host": ["{{baseUrl}}"],
+              "path": ["core-mock", "evento"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Seguridad",
+      "item": [
+        {
+          "name": "Sin API key (debe dar 401)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/polizas",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "polizas"]
+            }
+          }
+        },
+        {
+          "name": "API key incorrecta (debe dar 401)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "clave-incorrecta"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/polizas",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "polizas"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
