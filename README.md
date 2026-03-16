@@ -15,11 +15,50 @@ API REST de gestión de pólizas de arrendamiento de inmuebles, desarrollada con
 - JDK 17+
 - Maven 3.8+
 
+## Instalación de dependencias
+
+### Java 17
+
+**macOS (Homebrew):**
+```bash
+brew install openjdk@17
+export JAVA_HOME=/opt/homebrew/opt/openjdk@17
+```
+
+**Ubuntu/Debian:**
+```bash
+sudo apt install openjdk-17-jdk
+export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
+```
+
+**Windows:** Descargar desde [adoptium.net](https://adoptium.net) e instalar el MSI de Temurin 17.
+
+### Maven
+
+**macOS (Homebrew):**
+```bash
+brew install maven
+```
+
+**Ubuntu/Debian:**
+```bash
+sudo apt install maven
+```
+
+**Windows:** Descargar desde [maven.apache.org](https://maven.apache.org/download.cgi) y agregar `bin/` al PATH.
+
 ## Cómo ejecutar
+
+> **Importante:** el proyecto requiere Java 17. Si tu JDK por defecto es una versión superior, especifica `JAVA_HOME` explícitamente.
 
 ```bash
 cd polizas-api
+
+# Con Java 17 como JDK por defecto
 mvn spring-boot:run
+
+# Con Java 17 instalado pero no como default (macOS/Linux)
+JAVA_HOME=/opt/homebrew/opt/openjdk@17 mvn spring-boot:run
 ```
 
 La aplicación levanta en `http://localhost:8080`.
